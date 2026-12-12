@@ -1,29 +1,28 @@
-# Región 6 | Little League México
+# Little League Softball | Región 6 · México
 
-Portal público en desarrollo para concentrar información deportiva, comunicados y recursos de Little League México – Región 6, con enfoque inicial en softball.
+Portal público para el Programa 2026–2027, tomando como base editorial y funcional el archivo fuente V2 proporcionado por el usuario.
 
-## Estado actual
-- Primera portada estática y adaptable a móvil.
-- Navegación inicial para actividad deportiva y recursos.
-- Proyecto de Cloudflare Pages creado y conectado a este repositorio.
-- Sin datos deportivos cargados: calendarios, resultados, ligas y documentos se incorporarán únicamente después de validar sus fuentes oficiales.
+## Fuente de diseño y contenido
+- `Region6_Little_League_Softball_2026-2027_V2.html`
+- Paquete optimizado: fotografías WebP deduplicadas, HTML independiente y recursos locales.
+- Inventario de contenido: `docs/INVENTARIO_FUENTE_V2.md`
 
-## Principios del proyecto
-1. Repositorio e infraestructura independientes de los portales de Liga Olmeca y Estafadoras.
-2. Prioridad a herramientas y planes gratuitos; no habilitar servicios que generen cargos sin aprobación.
-3. No publicar datos personales de menores ni información deportiva no verificada.
-4. Mantener separados los datos oficiales, los borradores y el contenido de demostración.
+## Funciones presentes en la V2
+- Navegación por secciones.
+- Directorio base de 34 registros con búsqueda y filtros.
+- Fichas informativas con advertencias de validación.
+- Exportación del directorio a CSV UTF-8.
+- Módulos de noticias/comunicados, agenda, estructura regional, cobertura y contacto.
+- Diseño adaptable e impresión.
 
-## Estructura
-- `index.html`: portada pública inicial.
-- `docs/ROADMAP.md`: etapas y alcance de desarrollo.
+## Criterios editoriales y de datos
+La inclusión en el directorio no acredita afiliación vigente ni participación en softball. La fuente marca expresamente que la cobertura territorial, distritos, agenda, noticias, resultados y contactos requieren confirmación. No se deben inventar datos ni asignar ubicaciones por inferencia. La información identificable de menores requiere autorización y protección adecuada.
 
-## Referencia institucional
-- [Little League México](https://lpbmexico.com/)
-- [Little League International – Latin America Region](https://www.littleleague.org/region/latin-america-region/)
+## Infraestructura
+- GitHub: repositorio independiente `sgarciamo-ship-it/region6-little-league-softball`.
+- Cloudflare Pages: `region6-little-league-softball`.
+- Hosting estático; sin proceso de compilación.
+- Mantener el uso de planes gratuitos y no activar recursos facturables sin aprobación.
 
 ## Publicación
-- Hosting: Cloudflare Pages.
-- Proyecto: `region6-little-league-softball`.
-- Dominio temporal: https://region6-little-league-softball.pages.dev
-- Rama de producción: `main`.
+La portada provisional ya publicada no debe considerarse la integración final de la fuente V2. La V2 optimizada debe incorporarse con su carpeta `assets/` para conservar fotografías y funcionamiento.
