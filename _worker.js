@@ -1,7 +1,87 @@
 export default {
   async fetch(request, env) {
-    // Serve the original V2 document without rewriting its styles or markup.
-    // This keeps the online portal visually identical to the approved offline file.
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    const type = response.headers.get("content-type") || "";
+    if (!type.includes("text/html")) return response;
+
+    const css = `
+      .r6-route-wrap{margin-top:26px}
+      .r6-route-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;align-items:center}
+      .r6-route-step{background:#111944;color:#fff;border:2px solid #d6e52c;border-radius:18px;padding:24px 12px;text-align:center;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 12px 28px #10194418}
+      .r6-route-step small{color:#d6e52c;font-weight:900;letter-spacing:.14em;font-size:11px}
+      .r6-route-step strong{font-size:17px;line-height:1.2}
+      .r6-route-step.final{border-color:#ed4b91}.r6-route-step.final small{color:#f49ac4}
+      .r6-route-caption{text-align:center;color:#667085;font-size:13px;line-height:1.6;margin:18px auto 0;max-width:900px}
+      .r6cal-intro{max-width:900px}
+      .r6cal-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:22px 0}
+      .r6cal-legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#536078;font-weight:700}
+      .r6dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+      .r6months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+      .r6month{background:#fff;border:1px solid #e1e6ef;border-radius:17px;padding:17px;box-shadow:0 8px 24px #1019440a;min-width:0}
+      .r6month h3{font-size:15px;letter-spacing:.06em;color:#111944;margin:0 0 13px}
+      .r6days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+      .r6days span{min-width:0;text-align:center;padding:7px 1px;font-size:11px}
+      .r6days .dow{font-size:9px;font-weight:900;color:#7a8498;letter-spacing:.04em}
+      .r6days .day{background:#f5f7fb;border-radius:7px;color:#26324e;min-height:30px;display:grid;place-items:center;font-size:11px}
+      .r6days .blank{background:transparent}
+      .r6cal-note{margin-top:18px;color:#68748a;font-size:12px}
+      @media(max-width:850px){.r6months{grid-template-columns:repeat(2,minmax(0,1fr))}.r6-route-flow{grid-template-columns:1fr;gap:10px}.r6-route-step{min-height:78px}.r6-route-step:not(:last-child):after{content:"↓";color:#a2b35a;font-size:20px}}
+      @media(max-width:520px){.r6months{grid-template-columns:1fr}.r6month{padding:14px}.r6days .day{min-height:34px}}
+    `;
+
+    const pathHtml = `
+      <div class="eyebrow">05 · Ruta de clasificación · Little League Softball</div>
+      <h2>Las fases del camino.</h2>
+      <p class="lead">La ruta competitiva de Región 6 se organiza en cinco series consecutivas. Las fechas, sedes y condiciones de avance se incorporarán cuando sean confirmadas oficialmente.</p>
+      <div class="r6-route-wrap">
+        <div class="r6-route-flow" aria-label="Secuencia de clasificación en cinco etapas">
+          <div class="r6-route-step"><small>ETAPA 01</small><strong>SERIE DISTRITAL</strong></div>
+          <div class="r6-route-step"><small>ETAPA 02</small><strong>SERIE REGIONAL</strong></div>
+          <div class="r6-route-step"><small>ETAPA 03</small><strong>SERIE NACIONAL</strong></div>
+          <div class="r6-route-step"><small>ETAPA 04</small><strong>SERIE LATINO</strong></div>
+          <div class="r6-route-step final"><small>ETAPA 05</small><strong>SERIE MUNDIAL</strong></div>
+        </div>
+        <p class="r6-route-caption">La Serie Mundial representa la etapa final del recorrido. Este esquema muestra el orden de las fases; no garantiza el avance automático. Los criterios de clasificación se añadirán con la documentación oficial.</p>
+      </div>`;
+
+    const calendarHtml = `
+      <div class="eyebrow">12 · Calendario competitivo</div>
+      <h2>Calendario 2027.</h2>
+      <p class="lead r6cal-intro">Calendario anual de Región 6 Little League Softball. Aquí concentraremos las fechas de cada etapa competitiva conforme sean confirmadas oficialmente.</p>
+      <div class="r6cal-legend" aria-label="Leyenda del calendario">
+        <span><i class="r6dot" style="background:#239dd1"></i> Serie Distrital</span>
+        <span><i class="r6dot" style="background:#8b5cf6"></i> Serie Regional</span>
+        <span><i class="r6dot" style="background:#f59e0b"></i> Serie Nacional</span>
+        <span><i class="r6dot" style="background:#10a37f"></i> Serie Latino</span>
+        <span><i class="r6dot" style="background:#ed4b91"></i> Serie Mundial</span>
+        <span><i class="r6dot" style="background:#d6e52c"></i> Fecha por definir</span>
+      </div>
+      <div class="r6months" id="r6months" aria-label="Calendario mensual de 2027"></div>
+      <p class="r6cal-note">Las fechas de competencia se agregarán cuando sean confirmadas por las autoridades correspondientes. La cuadrícula muestra todos los días de cada mes, de lunes a domingo.</p>
+      <script>
+      (() => {
+        const root = document.getElementById('r6months');
+        if (!root || root.dataset.ready) return;
+        root.dataset.ready = '1';
+        const months = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+        const days = ['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+        root.innerHTML = months.map((name, month) => {
+          const first = (new Date(Date.UTC(2027, month, 1)).getUTCDay() + 6) % 7;
+          const count = new Date(Date.UTC(2027, month + 1, 0)).getUTCDate();
+          const cells = days.map(d => '<span class="dow">' + d + '</span>').join('');
+          const blanks = Array(first).fill('<span class="day blank"></span>').join('');
+          const nums = Array.from({length: count}, (_, i) => '<span class="day">' + (i + 1) + '</span>').join('');
+          const used = first + count;
+          const trailing = Array((7 - used % 7) % 7).fill('<span class="day blank"></span>').join('');
+          return '<article class="r6month"><h3>' + name + ' 2027</h3><div class="r6days">' + cells + blanks + nums + trailing + '</div></article>';
+        }).join('');
+      })();
+      </script>`;
+
+    return new HTMLRewriter()
+      .on("head", { element(el) { el.append("<style>" + css + "</style>", { html: true }); } })
+      .on("section#path", { element(el) { el.setInnerContent(pathHtml, { html: true }); } })
+      .on("section#calendar", { element(el) { el.setInnerContent(calendarHtml, { html: true }); } })
+      .transform(response);
   }
 };
