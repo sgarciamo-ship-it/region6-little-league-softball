@@ -12,6 +12,12 @@ export default {
       .r6-route-step strong{font-size:17px;line-height:1.2}
       .r6-route-step.final{border-color:#ed4b91}.r6-route-step.final small{color:#f49ac4}
       .r6-route-caption{text-align:center;color:#667085;font-size:13px;line-height:1.6;margin:18px auto 0;max-width:900px}
+      .r6phase-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0}
+      .r6phase-card{background:#111944;color:#fff;border:1px solid #d6e52c;border-radius:16px;padding:20px 15px;min-height:145px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;scroll-margin-top:100px}
+      .r6phase-card small{color:#d6e52c;font-weight:900;letter-spacing:.14em;font-size:10px}
+      .r6phase-card strong{font-size:17px;line-height:1.2}
+      .r6phase-card a{color:#9fe7ff;font-size:11px;font-weight:800;text-decoration:none}
+      .r6phase-card a:focus-visible{outline:2px solid #fff;outline-offset:3px}
       .r6cal-intro{max-width:900px}
       .r6cal-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:22px 0}
       .r6cal-legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#536078;font-weight:700}
@@ -26,8 +32,8 @@ export default {
       .r6days .blank{background:transparent}
       .r6cal-note{margin-top:18px;color:#68748a;font-size:12px}
       .r6cal-status{margin:0 0 18px;padding:12px 15px;border-left:4px solid #239dd1;background:#f2f6fb;border-radius:0 10px 10px 0;color:#536078;font-size:12px}
-      @media(max-width:850px){.r6months{grid-template-columns:repeat(2,minmax(0,1fr))}.r6-route-flow{grid-template-columns:1fr;gap:10px}.r6-route-step{min-height:78px}.r6-route-step:not(:last-child):after{content:"↓";color:#a2b35a;font-size:20px}}
-      @media(max-width:520px){.r6months{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.r6month{padding:8px}.r6month h3{font-size:12px;margin-bottom:8px}.r6days{gap:2px}.r6days .dow{font-size:8px;padding:4px 0}.r6days .day{min-height:25px;font-size:10px;border-radius:5px}}
+      @media(max-width:850px){.r6phase-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.r6months{grid-template-columns:repeat(2,minmax(0,1fr))}.r6-route-flow{grid-template-columns:1fr;gap:10px}.r6-route-step{min-height:78px}.r6-route-step:not(:last-child):after{content:"↓";color:#a2b35a;font-size:20px}}
+      @media(max-width:520px){.r6phase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.r6phase-card{padding:13px;min-height:118px}.r6phase-card strong{font-size:14px}.r6months{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.r6month{padding:8px}.r6month h3{font-size:12px;margin-bottom:8px}.r6days{gap:2px}.r6days .dow{font-size:8px;padding:4px 0}.r6days .day{min-height:25px;font-size:10px;border-radius:5px}}
     `;
 
     const routePhases = [
@@ -48,7 +54,7 @@ export default {
         </div>
         <p class="r6-route-caption">Orden oficial: Serie Distrital → Serie Regional → Serie Nacional → Serie Latino → Serie Mundial. Cada avance depende de la clasificación correspondiente; las fechas y sedes se publicarán en el Calendario 2027 cuando sean confirmadas.</p>
       </div>
-      <div class="route-actions"><a class="btn" href="#calendar">Consultar Calendario 2027</a></div>`;
+      <div class="route-actions"><a class="btn" href="#phases">Ver catálogo de fases</a><a class="btn" href="#calendar">Consultar Calendario 2027</a></div>`;
 
     const calendarHtml = `
       <div class="eyebrow">12 · Calendario competitivo</div>
@@ -77,10 +83,28 @@ export default {
       })();
       </script>`;
 
+
+    const phaseCatalogHtml = `
+      <div class="eyebrow">06 · Catálogo oficial de fases</div>
+      <h2>Catálogo de fases.</h2>
+      <p class="lead">Este catálogo concentra la referencia de cada fase. La ruta anterior muestra la secuencia completa; ambas secciones utilizan el mismo orden oficial.</p>
+      <div class="r6phase-grid">
+        <article class="r6phase-card" id="fase-catalogo-01"><small>FASE 01</small><strong>Serie Distrital</strong><a href="#fase-01">Ubicar en la ruta ↑</a></article>
+        <article class="r6phase-card" id="fase-catalogo-02"><small>FASE 02</small><strong>Serie Regional</strong><a href="#fase-02">Ubicar en la ruta ↑</a></article>
+        <article class="r6phase-card" id="fase-catalogo-03"><small>FASE 03</small><strong>Serie Nacional</strong><a href="#fase-03">Ubicar en la ruta ↑</a></article>
+        <article class="r6phase-card" id="fase-catalogo-04"><small>FASE 04</small><strong>Serie Latino</strong><a href="#fase-04">Ubicar en la ruta ↑</a></article>
+        <article class="r6phase-card" id="fase-catalogo-05"><small>FASE 05</small><strong>Serie Mundial</strong><a href="#fase-05">Ubicar en la ruta ↑</a></article>
+      </div>
+      <p class="r6cal-note">Las fechas, sedes y requisitos se publicarán en el Calendario 2027 cuando estén confirmados oficialmente. No se agregan datos tentativos.</p>
+      <div class="route-actions"><a class="btn" href="#calendar">Consultar Calendario 2027</a></div>`;
     return new HTMLRewriter()
       .on("head", { element(el) { el.append("<style>" + css + "</style>", { html: true }); } })
       .on("section#path", { element(el) {
         el.setInnerContent(pathHtml, { html: true });
+        el.after('<section class="page section" id="phases" tabindex="-1">' + phaseCatalogHtml + '</section>', { html: true });
+      } })
+      .on("nav.mainnav", { element(el) {
+        el.append('<a href="#phases">Catálogo de fases</a>', { html: true });
       } })
       .on('a[href="#path"]', { element(el) {
         el.setInnerContent("Ruta de clasificación 2027");
