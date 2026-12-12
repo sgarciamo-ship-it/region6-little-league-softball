@@ -25,8 +25,9 @@ export default {
       .r6days .day{background:#f5f7fb;border-radius:7px;color:#26324e;min-height:30px;display:grid;place-items:center;font-size:11px}
       .r6days .blank{background:transparent}
       .r6cal-note{margin-top:18px;color:#68748a;font-size:12px}
+      .r6cal-status{margin:0 0 18px;padding:12px 15px;border-left:4px solid #239dd1;background:#f2f6fb;border-radius:0 10px 10px 0;color:#536078;font-size:12px}
       @media(max-width:850px){.r6months{grid-template-columns:repeat(2,minmax(0,1fr))}.r6-route-flow{grid-template-columns:1fr;gap:10px}.r6-route-step{min-height:78px}.r6-route-step:not(:last-child):after{content:"↓";color:#a2b35a;font-size:20px}}
-      @media(max-width:520px){.r6months{grid-template-columns:1fr}.r6month{padding:14px}.r6days .day{min-height:34px}}
+      @media(max-width:520px){.r6months{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.r6month{padding:8px}.r6month h3{font-size:12px;margin-bottom:8px}.r6days{gap:2px}.r6days .dow{font-size:8px;padding:4px 0}.r6days .day{min-height:25px;font-size:10px;border-radius:5px}}
     `;
 
     const pathHtml = `
@@ -48,14 +49,7 @@ export default {
       <div class="eyebrow">12 · Calendario competitivo</div>
       <h2>Calendario 2027.</h2>
       <p class="lead r6cal-intro">Calendario anual de Región 6 Little League Softball. Aquí concentraremos las fechas de cada etapa competitiva conforme sean confirmadas oficialmente.</p>
-      <div class="r6cal-legend" aria-label="Leyenda del calendario">
-        <span><i class="r6dot" style="background:#239dd1"></i> Serie Distrital</span>
-        <span><i class="r6dot" style="background:#8b5cf6"></i> Serie Regional</span>
-        <span><i class="r6dot" style="background:#f59e0b"></i> Serie Nacional</span>
-        <span><i class="r6dot" style="background:#10a37f"></i> Serie Latino</span>
-        <span><i class="r6dot" style="background:#ed4b91"></i> Serie Mundial</span>
-        <span><i class="r6dot" style="background:#d6e52c"></i> Fecha por definir</span>
-      </div>
+      <div class="r6cal-status">Vista anual completa: se muestran todos los días de los 12 meses de 2027. Las fechas de competencia se publicarán aquí cuando estén confirmadas oficialmente.</div>
       <div class="r6months" id="r6months" aria-label="Calendario mensual de 2027"></div>
       <p class="r6cal-note">Las fechas de competencia se agregarán cuando sean confirmadas por las autoridades correspondientes. La cuadrícula muestra todos los días de cada mes, de lunes a domingo.</p>
       <script>
