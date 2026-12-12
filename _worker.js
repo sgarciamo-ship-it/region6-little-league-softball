@@ -30,20 +30,25 @@ export default {
       @media(max-width:520px){.r6months{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.r6month{padding:8px}.r6month h3{font-size:12px;margin-bottom:8px}.r6days{gap:2px}.r6days .dow{font-size:8px;padding:4px 0}.r6days .day{min-height:25px;font-size:10px;border-radius:5px}}
     `;
 
+    const routePhases = [
+      { number: "01", name: "Serie Distrital" },
+      { number: "02", name: "Serie Regional" },
+      { number: "03", name: "Serie Nacional" },
+      { number: "04", name: "Serie Latino" },
+      { number: "05", name: "Serie Mundial" }
+    ];
+
     const pathHtml = `
-      <div class="eyebrow">05 · Ruta de clasificación · Little League Softball</div>
+      <div class="eyebrow">05 · Ruta oficial de clasificación · Región 6</div>
       <h2>Las fases del camino.</h2>
-      <p class="lead">La ruta competitiva de Región 6 se organiza en cinco series consecutivas. Las fechas, sedes y condiciones de avance se incorporarán cuando sean confirmadas oficialmente.</p>
+      <p class="lead">La ruta competitiva de Little League Softball para Región 6 se organiza en cinco fases consecutivas. El catálogo de fases y esta ruta comparten una sola secuencia oficial.</p>
       <div class="r6-route-wrap">
-        <div class="r6-route-flow" aria-label="Secuencia de clasificación en cinco etapas">
-          <div class="r6-route-step"><small>ETAPA 01</small><strong>SERIE DISTRITAL</strong></div>
-          <div class="r6-route-step"><small>ETAPA 02</small><strong>SERIE REGIONAL</strong></div>
-          <div class="r6-route-step"><small>ETAPA 03</small><strong>SERIE NACIONAL</strong></div>
-          <div class="r6-route-step"><small>ETAPA 04</small><strong>SERIE LATINO</strong></div>
-          <div class="r6-route-step final"><small>ETAPA 05</small><strong>SERIE MUNDIAL</strong></div>
+        <div class="r6-route-flow" aria-label="Ruta oficial 2027: Distrital, Regional, Nacional, Latino y Mundial">
+          ${routePhases.map(phase => '<div class="r6-route-step' + (phase.number === "05" ? ' final' : '') + '" id="fase-' + phase.number + '"><small>FASE ' + phase.number + '</small><strong>' + phase.name.toUpperCase() + '</strong></div>').join('')}
         </div>
-        <p class="r6-route-caption">La Serie Mundial representa la etapa final del recorrido. Este esquema muestra el orden de las fases; no garantiza el avance automático. Los criterios de clasificación se añadirán con la documentación oficial.</p>
-      </div>`;
+        <p class="r6-route-caption">Orden oficial: Serie Distrital → Serie Regional → Serie Nacional → Serie Latino → Serie Mundial. Cada avance depende de la clasificación correspondiente; las fechas y sedes se publicarán en el Calendario 2027 cuando sean confirmadas.</p>
+      </div>
+      <div class="route-actions"><a class="btn" href="#calendar">Consultar Calendario 2027</a></div>`;
 
     const calendarHtml = `
       <div class="eyebrow">12 · Calendario competitivo</div>
@@ -74,11 +79,11 @@ export default {
 
     return new HTMLRewriter()
       .on("head", { element(el) { el.append("<style>" + css + "</style>", { html: true }); } })
-      .on("section#structure", { element(el) {
-        el.after('<section class="page section" id="path" tabindex="-1">' + pathHtml + '</section>', { html: true });
+      .on("section#path", { element(el) {
+        el.setInnerContent(pathHtml, { html: true });
       } })
-      .on("nav.mainnav", { element(el) {
-        el.append('<a href="#path">Ruta de clasificación</a>', { html: true });
+      .on('a[href="#path"]', { element(el) {
+        el.setInnerContent("Ruta de clasificación 2027");
       } })
       .on("a[href=\"#calendar\"]", { element(el) {
         el.setInnerContent("Calendario 2027");
