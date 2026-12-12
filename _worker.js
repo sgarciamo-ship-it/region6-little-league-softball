@@ -74,7 +74,15 @@ export default {
 
     return new HTMLRewriter()
       .on("head", { element(el) { el.append("<style>" + css + "</style>", { html: true }); } })
-      .on("section#path", { element(el) { el.setInnerContent(pathHtml, { html: true }); } })
+      .on("section#structure", { element(el) {
+        el.after('<section class="page section" id="path" tabindex="-1">' + pathHtml + '</section>', { html: true });
+      } })
+      .on("nav.mainnav", { element(el) {
+        el.append('<a href="#path">Ruta de clasificación</a>', { html: true });
+      } })
+      .on("a[href=\"#calendar\"]", { element(el) {
+        el.setInnerContent("Calendario 2027");
+      } })
       .on("section#calendar", { element(el) { el.setInnerContent(calendarHtml, { html: true }); } })
       .transform(response);
   }
