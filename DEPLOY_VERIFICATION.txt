@@ -1,0 +1,3 @@
+Region 6 Little League Softball 2026-2027 deployment verification.
+The production source is index.html (V2.0), a single-file responsive portal with 16 sections, embedded image assets, regional league directory, search, filters and CSV export.
+Do not replace index.html with a reduced landing page or a six-section offline variant.
